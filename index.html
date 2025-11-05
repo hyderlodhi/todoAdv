@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced ToDo - Hyder Lodhi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <h1 class="logo">ToDo-Adv</h1>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/">About</a></li>
+            <li><a href="/">Contact</a></li>
+            <li><a href="/">Team</a></li>
+        </ul>
+        <div class="ctrls">
+            <button>SignUp</button>
+        </div>
+    </nav>
+    <div class="title">
+        <h1>My Task</h1>
+        <p class="Date" id="date"></p>
+        <p class="day" id="day">Monday</p>
+    </div>
+    <div class="task-container">
+        <div class="boxes">
+            <div class="todo box">
+                <div class="head color-1">
+                    <div class="sect-1">
+                        <h2>To Do
+                            <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#fff">
+                                    <path
+                                        d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm200-190q13 0 21.5-8.5T510-820q0-13-8.5-21.5T480-850q-13 0-21.5 8.5T450-820q0 13 8.5 21.5T480-790ZM200-200v-560 560Z" />
+                                </svg></span>
+                        </h2>
+                        <p>Status</p>
+                    </div>
+                    <div class="sect-1">
+                        <div class="count" id="">
+                            <!-- <span style="font-size: 15px;">Total</span> -->
+                            <div id="todoCount">
+                                00
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="tasks">
+                    <!-- <div class="item">
+                        <div class="sr">#1</div>
+                        <div class="taskName">Sample task</div>
+                        <div class="action">
+                            <button class="delete">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#777">
+                                    <path
+                                        d="m336-293.85 144-144 144 144L666.15-336l-144-144 144-144L624-666.15l-144 144-144-144L293.85-624l144 144-144 144L336-293.85ZM480.07-100q-78.84 0-148.21-29.92t-120.68-81.21q-51.31-51.29-81.25-120.63Q100-401.1 100-479.93q0-78.84 29.92-148.21t81.21-120.68q51.29-51.31 120.63-81.25Q401.1-860 479.93-860q78.84 0 148.21 29.92t120.68 81.21q51.31 51.29 81.25 120.63Q860-558.9 860-480.07q0 78.84-29.92 148.21t-81.21 120.68q-51.29 51.31-120.63 81.25Q558.9-100 480.07-100Z" />
+                                </svg>
+                            </button>
+                            <button class="checked">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#777">
+                                    <path
+                                        d="m423.23-309.85 268.92-268.92L650-620.92 423.23-394.15l-114-114L267.08-466l156.15 156.15ZM480.07-100q-78.84 0-148.21-29.92t-120.68-81.21q-51.31-51.29-81.25-120.63Q100-401.1 100-479.93q0-78.84 29.92-148.21t81.21-120.68q51.29-51.31 120.63-81.25Q401.1-860 479.93-860q78.84 0 148.21 29.92t120.68 81.21q51.31 51.29 81.25 120.63Q860-558.9 860-480.07q0 78.84-29.92 148.21t-81.21 120.68q-51.29 51.31-120.63 81.25Q558.9-100 480.07-100Z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+            <div class="inprogress box">
+                <div class="head color-2">
+                    <div class="sect-1">
+                        <h2>In Progress
+                            <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#fff">
+                                    <path
+                                        d="m472-312 56-56-128-128v-184h-80v216l152 152Zm248 172v-88q74-35 117-103t43-149q0-81-43-149T720-732v-88q109 38 174.5 131.5T960-480q0 115-65.5 208.5T720-140Zm-360 20q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T0-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T360-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T720-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T360-120Zm0-80q117 0 198.5-81.5T640-480q0-117-81.5-198.5T360-760q-117 0-198.5 81.5T80-480q0 117 81.5 198.5T360-200Zm0-280Z" />
+                                </svg></span>
+                        </h2>
+                        <p>Status</p>
+                    </div>
+                    <div class="sect-1">
+                        <div class="count" id="progressTaskCount">
+                            00
+                        </div>
+                    </div>
+                </div>
+                <div class="tasks progressContainer">
+
+                </div>
+            </div>
+            <div class="done box">
+                <div class="head color-3">
+                    <div class="sect-1">
+                        <h2>Done
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                                    width="24px" fill="#fff">
+                                    <path
+                                        d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q65 0 123 19t107 53l-58 59q-38-24-81-37.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160q32 0 62-6t58-17l60 61q-41 20-86 31t-94 11Zm280-80v-120H640v-80h120v-120h80v120h120v80H840v120h-80ZM424-296 254-466l56-56 114 114 400-401 56 56-456 457Z" />
+                                </svg>
+                            </span>
+                        </h2>
+                        <p>Status</p>
+                    </div>
+                    <div class="sect-1">
+                        <div class="count doneCount">
+                            00
+                        </div>
+                    </div>
+                </div>
+                <div class="tasks">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <button class="floating-add" id="addTaskBtn">+</button>
+    <!-- Add Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <!-- <span class="close-btn" id="closeModal">&times;</span> -->
+            <h2>Add New Task</h2>
+            <input type="text" id="taskInput" placeholder="Enter your task...">
+            <button id="saveTaskBtn">Save Task</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
